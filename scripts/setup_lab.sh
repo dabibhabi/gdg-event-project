@@ -20,6 +20,7 @@ PROVIDER="github-provider"
 RUNTIME_SA_NAME="track-commit-runtime"
 CALLER_SA_NAME="tracker-invoker"
 DRY_RUN="${DRY_RUN:-0}"
+GEMINI_MODEL="${GEMINI_MODEL:-gemini-3.5-flash-lite}"  # writes the Discord roast; rules take over if it fails
 
 if [[ ! "$GITHUB_REPO" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
   echo "GITHUB_REPO must look like owner/repo" >&2; exit 1
@@ -49,7 +50,8 @@ echo "Project: $PROJECT_ID ($PROJECT_NUMBER), region: $REGION, repo: $GITHUB_REP
 echo "== 1/6 Enable APIs"
 run gcloud services enable cloudbuild.googleapis.com run.googleapis.com \
   artifactregistry.googleapis.com logging.googleapis.com secretmanager.googleapis.com \
-  iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com --project="$PROJECT_ID"
+  iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com aiplatform.googleapis.com \
+  --project="$PROJECT_ID"
 
 echo "== 2/6 Service accounts: one runs the function, one may call it"
 created=0
@@ -90,11 +92,16 @@ fi
 add_secret tracker-token "$TRACKER_TOKEN"
 add_secret discord-webhook "$DISCORD_WEBHOOK_URL"
 
+# The roast calls Gemini as the runtime account. Vertex AI has no per-model grant, so this is the one project role.
+run gcloud projects add-iam-policy-binding "$PROJECT_ID" --condition=None \
+  --member="serviceAccount:${RUNTIME_SA}" --role=roles/aiplatform.user
+
 echo "== 4/6 Deploy $SERVICE: private, runs as its own account, secrets from Secret Manager"
 run gcloud run deploy "$SERVICE" --source=. --function="$ENTRY_POINT" --base-image="$BASE_IMAGE" \
   --region="$REGION" --project="$PROJECT_ID" \
   --no-allow-unauthenticated --invoker-iam-check --service-account="$RUNTIME_SA" \
-  --set-secrets="TRACKER_TOKEN=tracker-token:latest,DISCORD_WEBHOOK_URL=discord-webhook:latest"
+  --set-secrets="TRACKER_TOKEN=tracker-token:latest,DISCORD_WEBHOOK_URL=discord-webhook:latest" \
+  --update-env-vars="GEMINI_MODEL=${GEMINI_MODEL}"
 # A service first made with "Allow public access" may still carry an allUsers binding.
 echo "+ gcloud run services remove-iam-policy-binding $SERVICE --member=allUsers --role=roles/run.invoker (if present)"
 if [[ "$DRY_RUN" != "1" ]]; then

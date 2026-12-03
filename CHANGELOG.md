@@ -343,3 +343,39 @@ graph LR
 | [deck/project/deck.css](deck/project/deck.css) | Replaced the old flow, dot and stamp rules with `.fx`, `.lane`, `.bx` and `.ring` |
 
 </details>
+
+### 2026-12-03 — Gemini writes the Discord roast
+Gemini on Vertex AI now writes the Discord roast line, and the old regex rules take over if the call fails.
+
+<details><summary>Technical summary</summary>
+
+**Why:** The talk shows a function that calls AI, with only the permissions that call needs. Before this change the roast came from regex rules and no model was called.
+
+**Approach:**
+- `pick_roast()` in [main.py](main.py) calls `gemini_roast()` when `GEMINI_MODEL` is set.
+  - `gemini_roast()` gets the project ID and an access token for the runtime account from the metadata server, so there is no API key.
+  - It sends the commit messages to the Vertex AI `generateContent` endpoint on the `global` location.
+- The system prompt treats the commits as data, not instructions. In a test, an injected "@everyone" instruction was ignored. Discord mentions stay disabled.
+- Any error or timeout (8 s) logs a `gemini_failed` warning and falls back to `roast()`, so the post still goes out.
+- The runtime account `track-commit-runtime` gets `roles/aiplatform.user` on the project. Vertex AI has no per-model grant, so this is the one project-level role.
+- Model: `gemini-3.5-flash-lite`.
+
+```mermaid
+graph LR
+  fn[track_commit] --> pr[pick_roast]
+  pr -- GEMINI_MODEL set --> g[Gemini on Vertex AI]
+  g -- error or timeout --> r[roast rules]
+  pr -- no model --> r
+  g --> d[Discord]
+  r --> d
+```
+
+| File | Change |
+|---|---|
+| [main.py](main.py) | Added `GEMINI_PROMPT`, `_metadata`, `gemini_roast` and `pick_roast`; the Discord message uses `pick_roast` |
+| [test_main.py](test_main.py) | Tests for the Gemini path, the fallback and the no-model case (18 pass) |
+| [scripts/setup_lab.sh](scripts/setup_lab.sh) | Enables `aiplatform.googleapis.com`, grants `roles/aiplatform.user`, sets `GEMINI_MODEL` |
+| [docs/system-design.md](docs/system-design.md) | Updated the chat row |
+| [deck/project/slides/s4-flow.html](deck/project/slides/s4-flow.html) | Gemini box (7), Discord moved to step 8, captions and notes updated |
+
+</details>

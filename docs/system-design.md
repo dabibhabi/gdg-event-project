@@ -25,7 +25,7 @@ graph LR
 | Identity | Workload Identity pool `github-pool` | Trusts only GitHub runs of `dabibhabi/score`; they act as `tracker-invoker` |
 | Setup | [scripts/setup_lab.sh](../scripts/setup_lab.sh) | Secures and deploys `discord-notification-bot` (europe-west1); `DRY_RUN=1` previews |
 | Function | [main.py](../main.py) `track_commit` | Rejects non-POST (405), bad token (401), bad body (400); logs each commit |
-| Chat | Discord channel webhook | One message per push, up to 10 commits listed, then one rule-based roast line; mentions disabled |
+| Chat | Discord channel webhook | One message per push, up to 10 commits listed, then one roast line from Gemini on Vertex AI (rule-based if Gemini fails); mentions disabled |
 | Store | Cloud Logging | Keeps entries 30 days by default; searchable by field |
 
 ## Payload

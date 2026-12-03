@@ -6,7 +6,7 @@
 <div class="fx">
 <div class="lane" style="left:0; width:410px;"><p class="tag">GitHub</p></div>
 <div class="lane" style="left:440px; width:900px;"><p class="tag">Google Cloud</p></div>
-<div class="lane" style="left:1370px; width:294px;"><p class="tag">Out</p></div>
+<div class="lane" style="left:1370px; width:294px;"><p class="tag">Calls out</p></div>
 <svg width="1664" height="600" viewBox="0 0 1664 600" aria-label="Arrows connecting the steps">
 <g stroke="#1F2328" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M205 132 Q200 155 205 176 M193 164 L205 177 L217 164"/>
@@ -15,8 +15,9 @@
 <path d="M382 500 Q430 470 476 432 M460 430 L477 431 L473 448"/>
 <path d="M812 415 Q840 410 866 415 M854 403 L867 415 L854 427"/>
 <path d="M1085 192 Q1090 205 1085 218 M1073 206 L1085 219 L1097 206"/>
-<path d="M1302 318 Q1350 230 1391 150 M1376 156 L1392 149 L1395 166"/>
-<path d="M1302 520 Q1350 495 1391 470 M1375 469 L1392 469 L1385 484"/>
+<path d="M1302 300 Q1350 200 1391 110 M1375 115 L1392 109 L1396 126"/>
+<path d="M1302 340 Q1350 300 1391 275 M1374 271 L1392 274 L1384 289"/>
+<path d="M1302 520 Q1350 495 1391 475 M1375 472 L1392 474 L1384 489"/>
 </g>
 <g font-family="Patrick Hand, Trebuchet MS, sans-serif" font-size="22" fill="#1B5BC9">
 <text x="392" y="176" transform="rotate(-38 392 176)">OIDC</text>
@@ -32,16 +33,18 @@
 <p class="say red-t" style="left:480px; top:514px; width:330px; text-align:center;">no or wrong ID token → 403</p>
 <div class="bx" style="left:870px; top:40px; width:430px; height:150px;"><h4>Secret Manager</h4><code>tracker-token<br>discord-webhook</code><span class="n">5</span></div>
 <div class="bx fn" style="left:870px; top:222px; width:430px; height:348px;"><h4>track_commit</h4><p>runs as track-commit-runtime</p>
-<ol><li>check X-Tracker-Token → 401</li><li>read commits → 400</li><li>log 1 JSON line each</li><li style="background:var(--pink);">roast(): rules, no AI</li><li>format_discord_message</li><li>post_to_discord</li></ol><span class="n">6</span></div>
-<div class="bx" style="left:1394px; top:60px; width:246px; height:150px;"><h4>Cloud Logging</h4><p>one line per commit</p></div>
-<div class="bx" style="left:1394px; top:380px; width:246px; height:170px;"><h4>Discord</h4><p>webhook → <b>#commits</b></p><span class="n">7</span></div>
+<ol><li>check X-Tracker-Token → 401</li><li>read commits → 400</li><li>log 1 JSON line each</li><li style="background:var(--pink);">pick_roast() → Gemini</li><li>format_discord_message</li><li>post_to_discord</li></ol><span class="n">6</span></div>
+<div class="bx" style="left:1394px; top:40px; width:246px; height:130px;"><h4>Cloud Logging</h4><p>one line per commit</p></div>
+<div class="bx ai" style="left:1394px; top:205px; width:246px; height:160px;"><h4>Gemini</h4><p>on Vertex AI, as the runtime account. No API key.</p><span class="n">7</span></div>
+<div class="bx" style="left:1394px; top:400px; width:246px; height:150px;"><h4>Discord</h4><p>webhook → <b>#commits</b></p><span class="n">8</span></div>
 <div class="ring fragment solo" data-fragment-index="1" style="left:2px; top:14px; width:406px; height:146px;"></div>
 <div class="ring fragment solo" data-fragment-index="2" style="left:452px; top:12px; width:386px; height:226px;"></div>
 <div class="ring fragment solo" data-fragment-index="3" style="left:2px; top:400px; width:406px; height:196px;"></div>
 <div class="ring fragment solo" data-fragment-index="4" style="left:452px; top:300px; width:386px; height:290px;"></div>
 <div class="ring fragment solo" data-fragment-index="5" style="left:842px; top:12px; width:486px; height:206px;"></div>
 <div class="ring fragment solo" data-fragment-index="6" style="left:842px; top:210px; width:486px; height:290px;"></div>
-<div class="ring fragment solo" data-fragment-index="7" style="left:842px; top:380px; width:822px; height:220px;"></div>
+<div class="ring fragment solo" data-fragment-index="7" style="left:1360px; top:185px; width:304px; height:200px;"></div>
+<div class="ring fragment solo" data-fragment-index="8" style="left:1360px; top:380px; width:304px; height:200px;"></div>
 </div>
 <p class="cap solo fragment" data-fragment-index="1">1 · git push to the score repo starts the Commit Tracker workflow.</p>
 <p class="cap solo fragment" data-fragment-index="2">2 · Actions trades its GitHub OIDC token for a Google ID token as tracker-invoker. No stored keys.</p>
@@ -49,6 +52,7 @@
 <p class="cap solo fragment" data-fragment-index="4">4 · Cloud Run checks the ID token first. Only tracker-invoker has run.invoker; anything else gets 403 before my code runs.</p>
 <p class="cap solo fragment" data-fragment-index="5">5 · At startup Secret Manager hands the function two env vars. Only track-commit-runtime can read them.</p>
 <p class="cap solo fragment" data-fragment-index="6">6 · track_commit checks X-Tracker-Token (401), reads the commits (400) and logs one JSON line per commit.</p>
-<p class="cap solo fragment" data-fragment-index="7">7 · roast() picks a joke with plain rules, no AI model. post_to_discord sends it to the webhook, into #commits.</p>
-<aside>This is the whole system on one slide, left to right: GitHub, Google Cloud, outputs. Click seven times; each click circles one numbered box. 1: a push starts the workflow. 2: Actions has no key file; it trades its GitHub OIDC token for a Google ID token through Workload Identity Federation, acting as tracker-invoker. 3: jq builds the payload, curl sends it with two credentials. 4: Cloud Run IAM checks the ID token before any code runs, so a stranger gets 403. 5: the two secrets come from Secret Manager, readable only by the runtime account. 6: inside track_commit, the shared token gives 401 if wrong, a bad body gives 400, each commit becomes one log line. 7: the roast is not AI, it is a few regex rules in main.py; post_to_discord posts to the webhook with mentions turned off. Two identities: tracker-invoker may call, track-commit-runtime may read two secrets. Nothing else.</aside>
+<p class="cap solo fragment" data-fragment-index="7">7 · pick_roast() sends the commit messages to Gemini as data, signed in as track-commit-runtime. If Gemini fails, plain rules write the joke.</p>
+<p class="cap solo fragment" data-fragment-index="8">8 · post_to_discord sends the summary and roast to the webhook, into #commits, with @mentions turned off.</p>
+<aside>This is the whole system on one slide, left to right: GitHub, Google Cloud, outputs. Click eight times; each click circles one numbered box. 1: a push starts the workflow. 2: Actions has no key file; it trades its GitHub OIDC token for a Google ID token through Workload Identity Federation, acting as tracker-invoker. 3: jq builds the payload, curl sends it with two credentials. 4: Cloud Run IAM checks the ID token before any code runs, so a stranger gets 403. 5: the two secrets come from Secret Manager, readable only by the runtime account. 6: inside track_commit, the shared token gives 401 if wrong, a bad body gives 400, each commit becomes one log line. 7: the roast comes from Gemini on Vertex AI. No API key: the function signs in as its own runtime account, which holds Vertex AI User. That is the one project-level role here, because Vertex AI has no per-model grant. Commit messages are untrusted text, so the prompt treats them as data, and if Gemini is slow or fails the old regex rules in roast() write the line instead. 8: post_to_discord posts to the webhook with mentions turned off, so neither a commit nor the model can ping everyone. Two identities: tracker-invoker may call; track-commit-runtime may read two secrets and call Gemini. Nothing else.</aside>
 </section>

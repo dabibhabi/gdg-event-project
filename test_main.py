@@ -120,3 +120,22 @@ def test_roast_rules():
 
 def test_discord_message_ends_with_roast():
     assert main.format_discord_message(PUSH).splitlines()[-1].startswith("Roast: ")
+
+
+def test_gemini_roast_used_when_model_set(monkeypatch):
+    monkeypatch.setenv("GEMINI_MODEL", "m")
+    monkeypatch.setattr(main, "gemini_roast", lambda commits, model: f"ai roast via {model}")
+    assert main.pick_roast([_c("wip")]) == "ai roast via m"
+
+
+def test_gemini_failure_falls_back_to_rules(monkeypatch, capsys):
+    monkeypatch.setenv("GEMINI_MODEL", "m")
+    monkeypatch.setattr(main, "gemini_roast", lambda *a: (_ for _ in ()).throw(TimeoutError("slow")))
+    assert "future you" in main.pick_roast([_c("wip")])
+    assert "gemini_failed" in capsys.readouterr().out
+
+
+def test_no_model_uses_rules(monkeypatch):
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.setattr(main, "gemini_roast", lambda *a: (_ for _ in ()).throw(AssertionError("called")))
+    assert "future you" in main.pick_roast([_c("wip")])
