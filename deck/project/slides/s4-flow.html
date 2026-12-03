@@ -3,48 +3,52 @@
 <h2 class="up" style="--i:0;">Follow one request</h2>
 <div class="uline green"></div>
 </div>
-<div class="flow">
-<svg width="1664" height="560" viewBox="0 0 1664 560" aria-label="Arrows connecting the steps">
+<div class="fx">
+<div class="lane" style="left:0; width:410px;"><p class="tag">GitHub</p></div>
+<div class="lane" style="left:440px; width:900px;"><p class="tag">Google Cloud</p></div>
+<div class="lane" style="left:1370px; width:294px;"><p class="tag">Out</p></div>
+<svg width="1664" height="600" viewBox="0 0 1664 600" aria-label="Arrows connecting the steps">
 <g stroke="#1F2328" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M238 202 Q260 197 282 200 M270 189 L283 200 L270 212"/>
-<path d="M528 201 Q550 197 572 200 M560 189 L573 200 L560 212"/>
-<path d="M818 202 Q840 197 862 200 M850 189 L863 200 L850 212"/>
-<path d="M1108 201 Q1130 197 1152 200 M1140 189 L1153 200 L1140 212"/>
-<path d="M1396 160 Q1410 120 1428 92 M1412 92 L1429 90 L1430 108"/>
-<path d="M1396 240 Q1410 360 1428 470 M1416 458 L1429 472 L1440 456"/>
+<path d="M205 132 Q200 155 205 176 M193 164 L205 177 L217 164"/>
+<path d="M382 252 Q430 190 476 150 M460 148 L477 149 L472 166"/>
+<path d="M476 196 Q430 245 384 290 M386 274 L383 291 L400 289"/>
+<path d="M382 500 Q430 470 476 432 M460 430 L477 431 L473 448"/>
+<path d="M812 415 Q840 410 866 415 M854 403 L867 415 L854 427"/>
+<path d="M1085 192 Q1090 205 1085 218 M1073 206 L1085 219 L1097 206"/>
+<path d="M1302 318 Q1350 230 1391 150 M1376 156 L1392 149 L1395 166"/>
+<path d="M1302 520 Q1350 495 1391 470 M1375 469 L1392 469 L1385 484"/>
 </g>
-<g stroke="#4285F4" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.6">
-<path d="M242 208 Q262 204 278 206"/>
-<path d="M532 207 Q552 204 568 206"/>
-<path d="M822 208 Q842 204 858 206"/>
-<path d="M1112 207 Q1132 204 1148 206"/>
+<g font-family="Patrick Hand, Trebuchet MS, sans-serif" font-size="22" fill="#1B5BC9">
+<text x="392" y="176" transform="rotate(-38 392 176)">OIDC</text>
+<text x="400" y="300" transform="rotate(-42 400 300)">ID token</text>
+<text x="398" y="452" transform="rotate(-32 398 452)">POST</text>
 </g>
 </svg>
-<div class="node in" style="--i:1; left:0px;"><x-icon name="Code" class="ico"></x-icon><p>git push</p></div>
-<div class="node in" style="--i:2; left:290px;"><x-icon name="Play" class="ico"></x-icon><p>GitHub<br>Actions</p></div>
-<div class="node gate in" style="--i:3; left:580px;"><x-icon name="Lock" class="ico"></x-icon><p>IAM gate</p></div>
-<div class="node gate in" style="--i:4; left:870px;"><x-icon name="Key" class="ico"></x-icon><p>token gate</p></div>
-<div class="node fn in" style="--i:5; left:1160px;"><x-icon name="Code" class="ico" style="color:#1F2328;"></x-icon><p>track_commit</p></div>
-<div class="node out in" style="--i:6; left:1434px;"><x-icon name="Book" class="ico"></x-icon><p>Cloud<br>Logging</p></div>
-<div class="node out2 in" style="--i:7; left:1434px;"><x-icon name="Chat" class="ico"></x-icon><p>Discord<br>#commits</p></div>
-<p class="under red-t in" style="--i:8; left:560px;">no ID token → 403</p>
-<p class="under yellow-t in" style="--i:9; left:850px;">wrong token → 401</p>
-<div class="dot pass"></div>
-<div class="dot split"></div>
-<div class="dot bounce"></div>
-<p class="stamp">403</p>
-<div class="ring solo fragment" data-fragment-index="1" style="left:255px; top:90px;"></div>
-<div class="ring solo fragment" data-fragment-index="2" style="left:545px; top:90px;"></div>
-<div class="ring solo fragment" data-fragment-index="3" style="left:835px; top:90px;"></div>
-<div class="ring solo fragment" data-fragment-index="4" style="left:1125px; top:90px;"></div>
-<div class="ring solo fragment" data-fragment-index="5" style="left:1399px; top:-35px;"></div>
-<div class="ring solo fragment" data-fragment-index="6" style="left:1399px; top:375px;"></div>
+<div class="bx" style="left:30px; top:40px; width:350px; height:92px;"><h4>git push</h4><p>to the score repo</p><span class="n">1</span></div>
+<div class="bx" style="left:30px; top:178px; width:350px; height:392px;"><h4>GitHub Actions</h4><p>commit-tracker.yml</p>
+<ol><li>checkout</li><li>auth: OIDC</li><li>jq → payload.json</li><li>curl POST<br>Bearer ID token<br>X-Tracker-Token</li></ol><span class="n">3</span></div>
+<div class="bx" style="left:480px; top:40px; width:330px; height:170px;"><h4>Workload Identity Federation</h4><p>GitHub token in, Google ID token out, as <b>tracker-invoker</b></p><span class="n">2</span></div>
+<div class="bx gate" style="left:480px; top:330px; width:330px; height:170px;"><h4>Cloud Run IAM</h4><p>Caller is tracker-invoker with <b>run.invoker</b>?</p><span class="n">4</span></div>
+<p class="say red-t" style="left:480px; top:514px; width:330px; text-align:center;">no or wrong ID token → 403</p>
+<div class="bx" style="left:870px; top:40px; width:430px; height:150px;"><h4>Secret Manager</h4><code>tracker-token<br>discord-webhook</code><span class="n">5</span></div>
+<div class="bx fn" style="left:870px; top:222px; width:430px; height:348px;"><h4>track_commit</h4><p>runs as track-commit-runtime</p>
+<ol><li>check X-Tracker-Token → 401</li><li>read commits → 400</li><li>log 1 JSON line each</li><li style="background:var(--pink);">roast(): rules, no AI</li><li>format_discord_message</li><li>post_to_discord</li></ol><span class="n">6</span></div>
+<div class="bx" style="left:1394px; top:60px; width:246px; height:150px;"><h4>Cloud Logging</h4><p>one line per commit</p></div>
+<div class="bx" style="left:1394px; top:380px; width:246px; height:170px;"><h4>Discord</h4><p>webhook → <b>#commits</b></p><span class="n">7</span></div>
+<div class="ring fragment solo" data-fragment-index="1" style="left:2px; top:14px; width:406px; height:146px;"></div>
+<div class="ring fragment solo" data-fragment-index="2" style="left:452px; top:12px; width:386px; height:226px;"></div>
+<div class="ring fragment solo" data-fragment-index="3" style="left:2px; top:400px; width:406px; height:196px;"></div>
+<div class="ring fragment solo" data-fragment-index="4" style="left:452px; top:300px; width:386px; height:290px;"></div>
+<div class="ring fragment solo" data-fragment-index="5" style="left:842px; top:12px; width:486px; height:206px;"></div>
+<div class="ring fragment solo" data-fragment-index="6" style="left:842px; top:210px; width:486px; height:290px;"></div>
+<div class="ring fragment solo" data-fragment-index="7" style="left:842px; top:380px; width:822px; height:220px;"></div>
 </div>
-<p class="cap solo fragment" data-fragment-index="1">1 · Actions signs in with OIDC and gets a Google ID token for the function’s URL.</p>
-<p class="cap solo fragment" data-fragment-index="2">2 · IAM checks the token: only the tracker service account has run.invoker. No token, 403.</p>
-<p class="cap solo fragment" data-fragment-index="3">3 · My code compares X-Tracker-Token in constant time. Wrong token, 401.</p>
-<p class="cap solo fragment" data-fragment-index="4">4 · track_commit reads the commits from the JSON body, one entry per commit.</p>
-<p class="cap solo fragment" data-fragment-index="5">5 · One structured JSON line per commit goes to Cloud Logging.</p>
-<p class="cap solo fragment" data-fragment-index="6">6 · One summary per push goes to Discord, with mentions turned off.</p>
-<aside>This is the whole system on one slide. The green dot is a real push: it signs in, passes both gates, and splits into a log line and a Discord message. Every other loop a red dot shows up with no Google ID token and bounces at the IAM gate with 403. Click six times to walk each hop; each click circles one step and shows its caption.</aside>
+<p class="cap solo fragment" data-fragment-index="1">1 · git push to the score repo starts the Commit Tracker workflow.</p>
+<p class="cap solo fragment" data-fragment-index="2">2 · Actions trades its GitHub OIDC token for a Google ID token as tracker-invoker. No stored keys.</p>
+<p class="cap solo fragment" data-fragment-index="3">3 · jq builds the commits JSON. curl POSTs it with the ID token and X-Tracker-Token.</p>
+<p class="cap solo fragment" data-fragment-index="4">4 · Cloud Run checks the ID token first. Only tracker-invoker has run.invoker; anything else gets 403 before my code runs.</p>
+<p class="cap solo fragment" data-fragment-index="5">5 · At startup Secret Manager hands the function two env vars. Only track-commit-runtime can read them.</p>
+<p class="cap solo fragment" data-fragment-index="6">6 · track_commit checks X-Tracker-Token (401), reads the commits (400) and logs one JSON line per commit.</p>
+<p class="cap solo fragment" data-fragment-index="7">7 · roast() picks a joke with plain rules, no AI model. post_to_discord sends it to the webhook, into #commits.</p>
+<aside>This is the whole system on one slide, left to right: GitHub, Google Cloud, outputs. Click seven times; each click circles one numbered box. 1: a push starts the workflow. 2: Actions has no key file; it trades its GitHub OIDC token for a Google ID token through Workload Identity Federation, acting as tracker-invoker. 3: jq builds the payload, curl sends it with two credentials. 4: Cloud Run IAM checks the ID token before any code runs, so a stranger gets 403. 5: the two secrets come from Secret Manager, readable only by the runtime account. 6: inside track_commit, the shared token gives 401 if wrong, a bad body gives 400, each commit becomes one log line. 7: the roast is not AI, it is a few regex rules in main.py; post_to_discord posts to the webhook with mentions turned off. Two identities: tracker-invoker may call, track-commit-runtime may read two secrets. Nothing else.</aside>
 </section>

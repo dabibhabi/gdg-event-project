@@ -305,3 +305,41 @@ Filled in the speaker slides and work examples, replaced the read-only audit cha
 | [TUTORIAL.md](TUTORIAL.md), [scripts/setup_lab.sh](scripts/setup_lab.sh), [scripts/redact_shots.py](scripts/redact_shots.py), [.gitignore](.gitignore) | Private identifiers removed |
 
 </details>
+
+### 2026-12-03 — Slide 31 request flow
+Redrew slide 31 as a full request flow, from git push to Discord, with seven numbered stops.
+
+<details><summary>Technical summary</summary>
+
+**Why:** The old diagram had seven boxes in one row. It didn't show who calls Discord or where the roast text comes from, and it left out Workload Identity Federation and Secret Manager.
+
+**Approach:**
+- The slide now has three lanes: GitHub, Google Cloud and Out.
+- The labels come from the live setup:
+  - the steps of the `commit-tracker.yml` workflow
+  - the `tracker-invoker` service account and its `run.invoker` grant
+  - the `track-commit-runtime` service account
+  - the `tracker-token` and `discord-webhook` secrets
+- The `track_commit` box lists the steps inside the function in order: token check (401), body parse (400), logging, `roast()`, formatting and `post_to_discord`.
+- `roast()` is marked as rule-based. It uses regex rules in [main.py](main.py) and calls no AI model.
+- Seven clicks each circle one box and show its caption.
+- The old moving-dot animation is gone.
+
+```mermaid
+graph LR
+  push[git push] --> gha[GitHub Actions]
+  gha -- OIDC --> wif[Workload Identity Federation]
+  wif -- ID token --> gha
+  gha -- POST --> iam[Cloud Run IAM 403]
+  iam --> fn[track_commit]
+  sm[Secret Manager] --> fn
+  fn --> log[Cloud Logging]
+  fn -- post_to_discord --> dc[Discord #commits]
+```
+
+| File | Change |
+|---|---|
+| [deck/project/slides/s4-flow.html](deck/project/slides/s4-flow.html) | New lane diagram, 7 numbered steps, captions and notes |
+| [deck/project/deck.css](deck/project/deck.css) | Replaced the old flow, dot and stamp rules with `.fx`, `.lane`, `.bx` and `.ring` |
+
+</details>
