@@ -1,0 +1,23 @@
+<section id="s6-repo" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">The brief: seven rules</h2>
+<div class="uline green"></div>
+</div>
+<div class="row" style="gap:56px; align-items:flex-start;">
+<div class="code in" style="--i:1; width:900px;">
+<p><span class="k">1</span>&#160;Own service account</p>
+<p><span class="k">2</span>&#160;No project-wide roles</p>
+<p><span class="k">3</span>&#160;Require authentication</p>
+<p><span class="k">4</span>&#160;One caller with run.invoker</p>
+<p><span class="k">5</span>&#160;Secret from Secret Manager</p>
+<p><span class="k">6</span>&#160;Max instances &lt;= 10</p>
+<p><span class="k">7</span>&#160;Anonymous call gets 403</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:28px; flex:1;">
+<div class="card tr in" style="--i:2;"><h3>Code doesn't matter</h3><p class="label">Keep the console's hello_http sample. This is about permissions.</p></div>
+<div class="card tl in" style="--i:3;"><h3>Stuck?</h3><p class="label">The console guide, steps 1–17, does all seven.</p></div>
+<div class="card tr in" style="--i:4;"><h3>Bonus</h3><p class="label">Call it as your caller account and get a 200.</p></div>
+</div>
+</div>
+<aside>Read the seven rules out loud. Rule 2 trips people up: the function's account gets the secret role on the secret itself, not on the project. Rule 4 means a second service account, not your own user.</aside>
+</section>

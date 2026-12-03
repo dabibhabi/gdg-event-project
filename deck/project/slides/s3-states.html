@@ -1,0 +1,21 @@
+<section id="s3-states" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Every permission lands in one of three states</h2>
+<div class="uline"></div>
+</div>
+<div class="row" style="flex:1; align-items:center;">
+<div class="state too-much tl in" style="--i:1;">
+<div class="state-head"><svg class="mark pop" style="--i:1;" width="64" height="64" viewBox="0 0 64 64" aria-label="Scribbled X"><path d="M10 12 C24 26 36 39 54 54 M52 10 C41 22 27 37 12 54" stroke="#B3261E" stroke-width="8" fill="none" stroke-linecap="round"/></svg><p class="tag red">TOO MUCH</p></div>
+<div class="chip"><p>It can do things it never needs.</p><p class="label muted">A leak or a bug turns into real damage.</p></div>
+</div>
+<div class="state just-enough in" style="--i:2;">
+<div class="state-head"><x-icon name="Check" class="mark ok pop" style="--i:2;"></x-icon><p class="tag">JUST ENOUGH</p></div>
+<div class="chip"><p>It can do its one job, nothing else.</p><p class="label muted">This is the goal: least privilege.</p></div>
+</div>
+<div class="state not-enough tr in" style="--i:3;">
+<div class="state-head"><x-icon name="Warning" class="mark ok pop" style="--i:3;"></x-icon><p class="tag">NOT ENOUGH</p></div>
+<div class="chip"><p>It can’t do its job.</p><p class="label muted">Safe, but broken: 403s and angry users.</p></div>
+</div>
+</div>
+<aside>This is the visual language for the rest of the talk: red hatched with an X is too much, solid green with a check is just enough, yellow dashed with a warning is not enough. Every state also has its word, so nobody has to rely on color.</aside>
+</section>

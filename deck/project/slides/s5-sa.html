@@ -1,0 +1,21 @@
+<section id="s5-sa" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Give each function its own small identity</h2>
+<div class="uline green"></div>
+</div>
+<div class="row" style="flex:1; align-items:center;">
+<div class="state too-much tl in" style="--i:1;">
+<div class="state-head"><svg class="mark pop" style="--i:1;" width="64" height="64" viewBox="0 0 64 64" aria-label="Scribbled X"><path d="M10 12 C24 26 36 39 54 54 M52 10 C41 22 27 37 12 54" stroke="#B3261E" stroke-width="8" fill="none" stroke-linecap="round"/></svg><p class="tag red">TOO MUCH</p></div>
+<div class="chip"><p>All functions share one account with a broad role like Editor.</p></div>
+</div>
+<div class="state just-enough in" style="--i:2;">
+<div class="state-head"><x-icon name="Check" class="mark ok pop" style="--i:2;"></x-icon><p class="tag">JUST ENOUGH</p></div>
+<div class="chip"><p>One account per function, only the roles that function uses.</p></div>
+</div>
+<div class="state not-enough tr in" style="--i:3;">
+<div class="state-head"><x-icon name="Warning" class="mark ok pop" style="--i:3;"></x-icon><p class="tag">NOT ENOUGH</p></div>
+<div class="chip"><p>The account misses one role it needs, so calls fail.</p></div>
+</div>
+</div>
+<aside>Don't rely on a default service account: create one per function and grant only what it uses. For track_commit that's secret access on two secrets and writing logs. In my demo project the default compute service account holds Editor on the whole project; the console guide shows it on the secret's permissions page.</aside>
+</section>

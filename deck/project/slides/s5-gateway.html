@@ -1,0 +1,16 @@
+<section id="s5-gateway" data-transition="fade">
+<div class="title-block">
+<p class="kicker up" style="--i:0;">Part 5 · at work and AI security</p>
+<h2 class="up" style="--i:1;">An AI agent should only call what you scoped for it</h2>
+<div class="uline red" style="width:620px;"></div>
+</div>
+<div class="row center" style="gap:32px; flex:1;">
+<div class="box tl in" style="--i:2; flex:1;"><x-icon name="Lightbulb" class="ico"></x-icon><p>AI agent</p><p class="label muted">can be tricked by its input</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:3;"></x-shape>
+<div class="box fn tr in" style="--i:4; flex:1.2;"><x-icon name="Lock" class="ico" style="color:#1F2328;"></x-icon><p>gateway function</p><p class="label">one job, checks every call</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:5;"></x-shape>
+<div class="box tl in" style="--i:6; flex:1;"><x-icon name="Database" class="ico"></x-icon><p>the real service</p><p class="label muted">never exposed directly</p></div>
+</div>
+<p class="up muted" style="--i:7;">If a prompt hijacks the agent, it still can only do the one narrow thing.</p>
+<aside>Pattern: put a small Cloud Function between an AI agent and anything it touches. The function has its own least-privilege service account, validates input, and exposes one narrow action. A prompt injection can still only reach that one action.</aside>
+</section>

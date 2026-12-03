@@ -1,0 +1,26 @@
+<section id="s3-layers" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Two gates, two different ways to fail</h2>
+<div class="uline red"></div>
+</div>
+<div class="row center" style="gap:28px; margin-top:24px;">
+<div class="box tl in" style="--i:1; width:260px;"><x-icon name="PaperPlane" class="ico"></x-icon><p>request</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:2; width:80px;"></x-shape>
+<div class="box gate tr in" style="--i:3; flex:1;"><x-icon name="Lock" class="ico"></x-icon><p>Gate 1 · IAM</p><p class="label muted">Who are you?</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:4; width:80px;"></x-shape>
+<div class="box gate tl in" style="--i:5; flex:1;"><x-icon name="Key" class="ico"></x-icon><p>Gate 2 · token</p><p class="label muted">Do you know the secret?</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:6; width:80px;"></x-shape>
+<div class="box fn tr in" style="--i:7; width:300px;"><x-icon name="Code" class="ico" style="color:#1F2328;"></x-icon><p class="mono" style="font-size:26px; font-weight:700;">track_commit</p></div>
+</div>
+<div class="row" style="gap:48px;">
+<div class="card tl fragment">
+<p class="big red-t" style="font-size:120px;">403</p>
+<p class="label">No Google ID token, or not an invoker. Cloud Run stops it before my code runs.</p>
+</div>
+<div class="card tr fragment">
+<p class="big yellow-t" style="font-size:120px;">401</p>
+<p class="label">Signed in, but wrong X-Tracker-Token. My code says no.</p>
+</div>
+</div>
+<aside>Defense in depth. Gate 1 is Google's: IAM checks the ID token and the invoker role, and a failure is 403 before our code even runs. Gate 2 is ours: a shared token compared in constant time, failure is 401. If one gate is misconfigured, the other still holds. Click twice to reveal 403 and 401.</aside>
+</section>

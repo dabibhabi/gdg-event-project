@@ -1,0 +1,24 @@
+<section id="s4-bounce" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Same URL, three different answers</h2>
+<div class="uline red"></div>
+</div>
+<div class="row" style="flex:1; align-items:center;">
+<div class="card tl in" style="--i:1;">
+<p class="big red-t" style="font-size:140px;">403</p>
+<h3>No ID token</h3>
+<p class="label">curl from my laptop, not signed in. Stopped at Gate 1.</p>
+</div>
+<div class="card tr in" style="--i:2;">
+<p class="big yellow-t" style="font-size:140px;">401</p>
+<h3>Wrong token</h3>
+<p class="label">Signed in as the invoker, bad X-Tracker-Token. Stopped at Gate 2.</p>
+</div>
+<div class="card tl in" style="--i:3; background:#34A853;">
+<p class="big" style="font-size:140px;">200</p>
+<h3>Both right</h3>
+<p class="label">The real GitHub run. Logged, and posted to Discord.</p>
+</div>
+</div>
+<aside>Optional live moment: run curl against the function URL with no Authorization header (403), then with a valid ID token but a wrong X-Tracker-Token (401). The 200 is the GitHub run you just watched.</aside>
+</section>

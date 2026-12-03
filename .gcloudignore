@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+test_*.py
+.git/
+.gitignore
+*.md
+.github/
+scripts/
+tasks/
+deck/

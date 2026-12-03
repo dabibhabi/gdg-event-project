@@ -1,0 +1,25 @@
+<section id="s4-logs" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Every commit becomes one log line</h2>
+<div class="uline green"></div>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="code in" style="--i:1; width:1116px;">
+<p>{</p>
+<p>&#160;&#160;<span class="k">"severity"</span>: <span class="s">"INFO"</span>,</p>
+<p>&#160;&#160;<span class="k">"event"</span>: <span class="s">"commit"</span>,</p>
+<p>&#160;&#160;<span class="k">"repo"</span>: <span class="s">"dabibhabi/score"</span>,</p>
+<p>&#160;&#160;<span class="k">"ref"</span>: <span class="s">"refs/heads/master"</span>,</p>
+<p>&#160;&#160;<span class="k">"sha"</span>: <span class="s">"d4e514b"</span>,</p>
+<p>&#160;&#160;<span class="k">"author"</span>: <span class="s">"[author]"</span>,</p>
+<p>&#160;&#160;<span class="k">"message"</span>: <span class="s">"create database interface"</span>,</p>
+<p>&#160;&#160;<span class="k">"timestamp"</span>: <span class="s">"2026-12-02T10:00:00Z"</span></p>
+<p>}</p>
+</div>
+<div class="rail">
+<div class="callout fragment"><p>print() one JSON object. Cloud Logging turns it into searchable fields.</p></div>
+<div class="callout fragment"><p>Query it: jsonPayload.event = "commit"</p></div>
+</div>
+</div>
+<aside>No database needed. Printing one JSON object per line to stdout makes Cloud Logging store it as jsonPayload, so you can filter by repo, author or sha. Logs are kept 30 days by default.</aside>
+</section>

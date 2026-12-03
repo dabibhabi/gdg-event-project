@@ -1,0 +1,22 @@
+<section id="s3-wif" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">No keys. Just a signed-in request.</h2>
+<div class="uline green"></div>
+</div>
+<div class="row center" style="gap:28px; margin-top:40px;">
+<div class="box tl in" style="--i:1; flex:1;"><x-icon name="Play" class="ico"></x-icon><p>GitHub Actions run</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:2; width:72px;"></x-shape>
+<div class="box gate tr in" style="--i:3; flex:1;"><x-icon name="Trust" class="ico"></x-icon><p>Workload Identity Federation</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:4; width:72px;"></x-shape>
+<div class="box tl in" style="--i:5; flex:1;"><x-icon name="Users" class="ico"></x-icon><p>service account</p></div>
+<x-shape kind="arrow-right" class="arrow in" style="--i:6; width:72px;"></x-shape>
+<div class="box fn tr in" style="--i:7; flex:1;"><x-icon name="Key" class="ico" style="color:#1F2328;"></x-icon><p>Google ID token</p></div>
+</div>
+<div class="row" style="gap:28px;">
+<p class="label fragment" style="flex:1;">1. GitHub proves “I am a run of dabibhabi/score” with its own OIDC token.</p>
+<p class="label fragment" style="flex:1;">2. Google trusts only that repo, then lets the run act as one service account.</p>
+<p class="label fragment" style="flex:1;">3. The run gets a short-lived ID token for the function’s URL.</p>
+</div>
+<p class="up muted" style="--i:9;">No JSON key file stored anywhere. Nothing long-lived to leak.</p>
+<aside>Workload Identity Federation lets GitHub Actions sign in to Google with GitHub's own OIDC token. Google checks the token came from our repo, lets it impersonate one service account, and issues a short-lived ID token whose audience is the function URL. Click three times for the three steps. Fact-check the action inputs (google-github-actions/auth, token_format id_token, id_token_audience) before the talk.</aside>
+</section>

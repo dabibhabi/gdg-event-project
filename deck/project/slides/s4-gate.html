@@ -1,0 +1,28 @@
+<section id="s4-gate" data-transition="fade">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Gate 2 is twelve lines of Python</h2>
+<div class="uline"></div>
+</div>
+<div class="row" style="gap:48px; align-items:flex-start;">
+<div class="code in" style="--i:1; width:1116px;">
+<p><span class="k">def</span> track_commit(request):</p>
+<p>&#160;&#160;&#160;&#160;<span class="c"># Gate 1 already ran: no invoker ID token</span></p>
+<p>&#160;&#160;&#160;&#160;<span class="c"># means Cloud Run answered 403 for us</span></p>
+<p>&#160;&#160;&#160;&#160;<span class="k">if</span> request.method != <span class="s">"POST"</span>:</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">return</span> {<span class="s">"error"</span>: <span class="s">"POST only"</span>}, <span class="n">405</span></p>
+<p>&#160;</p>
+<p>&#160;&#160;&#160;&#160;expected = os.environ[<span class="s">"TRACKER_TOKEN"</span>]</p>
+<p>&#160;&#160;&#160;&#160;given = request.headers.get(<span class="s">"X-Tracker-Token"</span>, <span class="s">""</span>)</p>
+<p>&#160;&#160;&#160;&#160;<span class="k">if not</span> hmac.compare_digest(given, expected):</p>
+<p>&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="k">return</span> {<span class="s">"error"</span>: <span class="s">"unauthorized"</span>}, <span class="e">401</span></p>
+<p>&#160;</p>
+<p>&#160;&#160;&#160;&#160;body = request.get_json(silent=<span class="k">True</span>)</p>
+</div>
+<div class="rail">
+<div class="callout fragment"><p>IAM never shows up in my code. Google enforces it in front.</p></div>
+<div class="callout fragment"><p>TRACKER_TOKEN comes from Secret Manager, not from the repo.</p></div>
+<div class="callout fragment"><p>compare_digest takes the same time for any wrong guess.</p></div>
+</div>
+</div>
+<aside>Simplified from main.py. Three clicks for three callouts: Gate 1 is invisible here because Cloud Run rejects unauthorized callers before the code runs; the token is read from a Secret Manager mounted secret; hmac.compare_digest avoids leaking how much of the token was right through timing.</aside>
+</section>

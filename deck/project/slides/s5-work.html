@@ -1,0 +1,21 @@
+<section id="s5-work" data-transition="push">
+<div class="title-block">
+<h2 class="up" style="--i:0;">How I use this at work</h2>
+<div class="uline"></div>
+</div>
+<div class="row" style="flex:1; align-items:center; gap:56px;">
+<div class="card tl in" style="--i:1;">
+<x-icon name="Tool" class="ico"></x-icon>
+<h3>Temporary deploy access</h3>
+<p>A function gives a developer deploy rights to their app for a set time, then takes them back.</p>
+<p class="label muted">No standing admin roles: access expires on its own.</p>
+</div>
+<div class="card tr in" style="--i:2;">
+<x-icon name="Verified" class="ico green"></x-icon>
+<h3>Claude Premium seats</h3>
+<p>A function grants a user Claude Premium when their request is approved.</p>
+<p class="label muted">One narrow action, so nobody needs broad admin rights to hand out seats.</p>
+</div>
+</div>
+<aside>Both run at NYPL. Temporary deploy access: the developer asks, the function grants a time-bound role on just their app, and it expires without anyone cleaning up. Claude Premium: an approved request triggers a function whose service account can do exactly one thing, assign the seat. Keep it high level: no internal names or project IDs.</aside>
+</section>

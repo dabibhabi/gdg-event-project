@@ -1,0 +1,24 @@
+<section id="s4-lessons" data-transition="push">
+<div class="title-block">
+<h2 class="up" style="--i:0;">Three small choices that made it safer</h2>
+<div class="uline"></div>
+</div>
+<div class="row" style="flex:1; align-items:center;">
+<div class="card tl in" style="--i:1;">
+<x-icon name="Chat" class="ico"></x-icon>
+<h3>Mentions turned off</h3>
+<p>A commit message can’t ping @everyone in Discord.</p>
+</div>
+<div class="card tr in" style="--i:2;">
+<x-icon name="Activity" class="ico green"></x-icon>
+<h3>Fail soft</h3>
+<p>If Discord is down, the commit is still logged and GitHub stays green.</p>
+</div>
+<div class="card tl in" style="--i:3;">
+<x-icon name="Clock" class="ico yellow"></x-icon>
+<h3>Constant-time check</h3>
+<p>A wrong token takes the same time, however close the guess.</p>
+</div>
+</div>
+<aside>Commit text is user input: allowed_mentions with an empty parse list stops it pinging. A Discord outage is logged as discord_failed but does not fail the push job. hmac.compare_digest removes the timing hint.</aside>
+</section>
