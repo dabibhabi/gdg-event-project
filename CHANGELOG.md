@@ -411,3 +411,23 @@ Added the ACM at City College logo and a credits QR slide, and fixed slide 31 be
 | [challenge/README.md](challenge/README.md) | Credits link |
 
 </details>
+
+### 2026-12-03 — GDG logo
+Added the Google Developer Groups logo next to the ACM logo on the title, credits and closing slides.
+
+<details><summary>Technical summary</summary>
+
+**Why:** The event is a GDG event co-hosted with ACM, so both logos should appear together.
+
+**Approach:**
+- The supplied logo is a dark square tile, so it is shown as a rounded badge (`border-radius` 24 to 28px) on the yellow slides.
+- On the title and closing slides it is pinned at `left:1448px` beside the ACM logo.
+- On the credits slide the two logos sit together in a flow row.
+
+| File | Change |
+|---|---|
+| [deck/project/slides/s1-title.html](deck/project/slides/s1-title.html) | GDG badge beside ACM |
+| [deck/project/slides/s6-wrap.html](deck/project/slides/s6-wrap.html) | GDG badge beside ACM |
+| [deck/project/slides/s6-credits.html](deck/project/slides/s6-credits.html) | GDG and ACM logos in one row |
+
+</details>
