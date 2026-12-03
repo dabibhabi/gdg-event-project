@@ -211,7 +211,7 @@ p { font-size: 44px; line-height: 1.25; }
 .fx { position: relative; width: 1664px; height: 600px; flex: none; margin-top: -12px; }
 .fx svg { position: absolute; left: 0; top: 0; }
 .lane { position: absolute; top: 0; height: 600px; box-sizing: border-box; border: 3px dashed var(--muted); border-radius: 26px; }
-.lane > .tag { position: absolute; left: 22px; top: -24px; padding: 0 12px; background: var(--board); font-family: var(--marker); font-size: 30px; line-height: 1.4; }
+.fx > .tag { position: absolute; top: -24px; padding: 0 12px; background: var(--board); font-family: var(--marker); font-size: 30px; line-height: 1.4; }
 .bx {
   position: absolute;
   box-sizing: border-box;
@@ -229,11 +229,14 @@ p { font-size: 44px; line-height: 1.25; }
 .bx.gate { background: var(--lemon); }
 .bx.fn { background: #DDF3E3; }
 .bx.ai { background: var(--pink); }
+.bx .hd { display: flex; align-items: center; gap: 10px; }
 .bx .n {
-  position: absolute; right: -20px; top: -20px; width: 44px; height: 44px; border-radius: 50%;
+  flex: none; width: 42px; height: 42px; box-sizing: border-box; border-radius: 50%;
   background: var(--blue); color: #fff; border: 3px solid var(--ink);
-  font-family: var(--marker); font-size: 26px; line-height: 38px; text-align: center;
+  font-family: var(--marker); font-size: 24px; line-height: 36px; text-align: center;
 }
+.fxr { position: relative; width: 1664px; height: 600px; flex: none; margin-top: -648px; }
+.fx .lbl { position: absolute; width: 120px; font-size: 24px; line-height: 1; color: var(--blue-t); }
 .fx .say { position: absolute; font-size: 26px; line-height: 1.15; }
 .ring { position: absolute; box-sizing: border-box; border: 6px solid var(--blue); border-radius: 50%; }
 .cap { position: absolute; left: 128px; top: 948px; width: 1664px; font-size: 34px; line-height: 1.2; }

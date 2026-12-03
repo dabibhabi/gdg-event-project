@@ -4,9 +4,12 @@
 <div class="uline green"></div>
 </div>
 <div class="fx">
-<div class="lane" style="left:0; width:410px;"><p class="tag">GitHub</p></div>
-<div class="lane" style="left:440px; width:900px;"><p class="tag">Google Cloud</p></div>
-<div class="lane" style="left:1370px; width:294px;"><p class="tag">Calls out</p></div>
+<div class="lane" style="left:0; width:410px;"></div>
+<div class="lane" style="left:440px; width:900px;"></div>
+<div class="lane" style="left:1370px; width:294px;"></div>
+<p class="tag" style="left:22px;">GitHub</p>
+<p class="tag" style="left:462px;">Google Cloud</p>
+<p class="tag" style="left:1392px;">Calls out</p>
 <svg width="1664" height="600" viewBox="0 0 1664 600" aria-label="Arrows connecting the steps">
 <g stroke="#1F2328" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M205 132 Q200 155 205 176 M193 164 L205 177 L217 164"/>
@@ -19,24 +22,24 @@
 <path d="M1302 340 Q1350 300 1391 275 M1374 271 L1392 274 L1384 289"/>
 <path d="M1302 520 Q1350 495 1391 475 M1375 472 L1392 474 L1384 489"/>
 </g>
-<g font-family="Patrick Hand, Trebuchet MS, sans-serif" font-size="22" fill="#1B5BC9">
-<text x="392" y="176" transform="rotate(-38 392 176)">OIDC</text>
-<text x="400" y="300" transform="rotate(-42 400 300)">ID token</text>
-<text x="398" y="452" transform="rotate(-32 398 452)">POST</text>
-</g>
 </svg>
-<div class="bx" style="left:30px; top:40px; width:350px; height:92px;"><h4>git push</h4><p>to the score repo</p><span class="n">1</span></div>
-<div class="bx" style="left:30px; top:178px; width:350px; height:392px;"><h4>GitHub Actions</h4><p>commit-tracker.yml</p>
-<ol><li>checkout</li><li>auth: OIDC</li><li>jq → payload.json</li><li>curl POST<br>Bearer ID token<br>X-Tracker-Token</li></ol><span class="n">3</span></div>
-<div class="bx" style="left:480px; top:40px; width:330px; height:170px;"><h4>Workload Identity Federation</h4><p>GitHub token in, Google ID token out, as <b>tracker-invoker</b></p><span class="n">2</span></div>
-<div class="bx gate" style="left:480px; top:330px; width:330px; height:170px;"><h4>Cloud Run IAM</h4><p>Caller is tracker-invoker with <b>run.invoker</b>?</p><span class="n">4</span></div>
+<p class="lbl" style="left:392px; top:150px; transform:rotate(-38deg);">OIDC</p>
+<p class="lbl" style="left:400px; top:280px; transform:rotate(-42deg);">ID token</p>
+<p class="lbl" style="left:396px; top:430px; transform:rotate(-32deg);">POST</p>
+<div class="bx" style="left:30px; top:40px; width:350px; height:92px;"><div class="hd"><p class="n">1</p><h4>git push</h4></div><p>to the score repo</p></div>
+<div class="bx" style="left:30px; top:178px; width:350px; height:392px;"><div class="hd"><p class="n">3</p><h4>GitHub Actions</h4></div><p>commit-tracker.yml</p>
+<ol><li>checkout</li><li>auth: OIDC</li><li>jq → payload.json</li><li>curl POST<br>Bearer ID token<br>X-Tracker-Token</li></ol></div>
+<div class="bx" style="left:480px; top:30px; width:330px; height:200px;"><div class="hd"><p class="n">2</p><h4>Workload Identity Federation</h4></div><p>GitHub token in, Google ID token out, as <b>tracker-invoker</b></p></div>
+<div class="bx gate" style="left:480px; top:330px; width:330px; height:170px;"><div class="hd"><p class="n">4</p><h4>Cloud Run IAM</h4></div><p>Caller is tracker-invoker with <b>run.invoker</b>?</p></div>
 <p class="say red-t" style="left:480px; top:514px; width:330px; text-align:center;">no or wrong ID token → 403</p>
-<div class="bx" style="left:870px; top:40px; width:430px; height:150px;"><h4>Secret Manager</h4><code>tracker-token<br>discord-webhook</code><span class="n">5</span></div>
-<div class="bx fn" style="left:870px; top:222px; width:430px; height:348px;"><h4>track_commit</h4><p>runs as track-commit-runtime</p>
-<ol><li>check X-Tracker-Token → 401</li><li>read commits → 400</li><li>log 1 JSON line each</li><li style="background:var(--pink);">pick_roast() → Gemini</li><li>format_discord_message</li><li>post_to_discord</li></ol><span class="n">6</span></div>
+<div class="bx" style="left:870px; top:40px; width:430px; height:150px;"><div class="hd"><p class="n">5</p><h4>Secret Manager</h4></div><code>tracker-token<br>discord-webhook</code></div>
+<div class="bx fn" style="left:870px; top:222px; width:430px; height:348px;"><div class="hd"><p class="n">6</p><h4>track_commit</h4></div><p>runs as track-commit-runtime</p>
+<ol><li>check X-Tracker-Token → 401</li><li>read commits → 400</li><li>log 1 JSON line each</li><li style="background:var(--pink);">pick_roast() → Gemini</li><li>format_discord_message</li><li>post_to_discord</li></ol></div>
 <div class="bx" style="left:1394px; top:40px; width:246px; height:130px;"><h4>Cloud Logging</h4><p>one line per commit</p></div>
-<div class="bx ai" style="left:1394px; top:205px; width:246px; height:160px;"><h4>Gemini</h4><p>on Vertex AI, as the runtime account. No API key.</p><span class="n">7</span></div>
-<div class="bx" style="left:1394px; top:400px; width:246px; height:150px;"><h4>Discord</h4><p>webhook → <b>#commits</b></p><span class="n">8</span></div>
+<div class="bx ai" style="left:1394px; top:205px; width:246px; height:160px;"><div class="hd"><p class="n">7</p><h4>Gemini</h4></div><p>on Vertex AI, as the runtime account. No API key.</p></div>
+<div class="bx" style="left:1394px; top:400px; width:246px; height:150px;"><div class="hd"><p class="n">8</p><h4>Discord</h4></div><p>webhook → <b>#commits</b></p></div>
+</div>
+<div class="fxr">
 <div class="ring fragment solo" data-fragment-index="1" style="left:2px; top:14px; width:406px; height:146px;"></div>
 <div class="ring fragment solo" data-fragment-index="2" style="left:452px; top:12px; width:386px; height:226px;"></div>
 <div class="ring fragment solo" data-fragment-index="3" style="left:2px; top:400px; width:406px; height:196px;"></div>

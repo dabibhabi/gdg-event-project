@@ -379,3 +379,35 @@ graph LR
 | [deck/project/slides/s4-flow.html](deck/project/slides/s4-flow.html) | Gemini box (7), Discord moved to step 8, captions and notes updated |
 
 </details>
+
+### 2026-12-03 — ACM logo, credits QR, slide 31 fix
+Added the ACM at City College logo and a credits QR slide, and fixed slide 31 being held read-only in the editor.
+
+<details><summary>Technical summary</summary>
+
+**Why:**
+- The event is co-hosted with ACM at The City College of New York.
+- Attendees need Google Cloud credits before the challenge.
+- Slide 31 was held read-only: the editor counted 32 pinned elements in one `div`, and its limit is 24.
+
+**Approach:**
+- New slide `s6-credits` sits right after `s6-open`. It shows a QR code for `https://g.dev/credits/build-your-first-cloud-run-function`, made with `segno` (version 6, error level H) and checked by decoding it with OpenCV.
+- The ACM logo is pinned top right on `s1-title` and `s6-wrap`, and shown on the credits slide.
+- Slide 31:
+  - The number badges are now part of each box's header row.
+  - The rings sit in their own overlay `.fxr`, placed over the diagram with `margin-top: -648px`.
+  - The SVG `<text>` labels are now `<p>` elements, because fonts don't load inside SVG.
+  - This leaves 20 pinned elements in `.fx` and 8 in `.fxr`.
+
+| File | Change |
+|---|---|
+| [deck/project/slides/s6-credits.html](deck/project/slides/s6-credits.html) | New credits slide: QR, link, ACM logo |
+| [deck/project/slides/s1-title.html](deck/project/slides/s1-title.html) | ACM logo |
+| [deck/project/slides/s6-wrap.html](deck/project/slides/s6-wrap.html) | ACM logo |
+| [deck/project/slides/s6-open.html](deck/project/slides/s6-open.html) | Notes point to the credits slide |
+| [deck/project/slides/s4-flow.html](deck/project/slides/s4-flow.html) | Under the pin limit: badges in flow, rings layer, `<p>` labels |
+| [deck/project/deck.css](deck/project/deck.css) | `.bx .hd`, flow `.n`, `.fxr`, `.fx .lbl`, pinned `.fx > .tag` |
+| [deck/project/deck.json](deck/project/deck.json) | `s6-credits` after `s6-open` |
+| [challenge/README.md](challenge/README.md) | Credits link |
+
+</details>

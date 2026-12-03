@@ -5,6 +5,7 @@ You have 30 minutes. Build your own Cloud Run function and give it exactly the p
 ## What you need
 
 - A Google Cloud project with billing linked (your own, or a Google Skills Boost lab).
+- Free credits for it: [g.dev/credits/build-your-first-cloud-run-function](https://g.dev/credits/build-your-first-cloud-run-function).
 - Cloud Shell, or `gcloud` on your laptop signed in to that project.
 - The console guide in the slides (steps 1–17) if you get stuck.
 
