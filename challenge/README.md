@@ -29,7 +29,7 @@ The code can stay the console's `hello_http` sample. This challenge is about the
 In Cloud Shell:
 
 ```bash
-curl -sO https://raw.githubusercontent.com/dabibhabi/gdg-event-project/main/challenge/check.sh
+git clone https://github.com/dabibhabi/gdg-event-project && cd gdg-event-project/challenge
 ```
 
 ```bash

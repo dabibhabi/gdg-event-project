@@ -278,3 +278,30 @@ graph LR
 | [.claude/launch.json](.claude/launch.json) | Static server config for deck preview |
 
 </details>
+
+### 2026-12-03 — Speaker details, new challenge, public repo
+
+Filled in the speaker slides and work examples, replaced the read-only audit challenge with a build-your-own function challenge and checker, and published the repo.
+
+<details><summary>Technical summary</summary>
+
+**Motivation:** the talk is today. Placeholders had to go, and the challenge now asks attendees to build a function with just enough permission instead of reading prepared configs.
+
+**Approach:**
+- [challenge/check.sh](challenge/check.sh) checks seven rules with `gcloud` reads and one anonymous request: own service account, no project-wide roles (log/metric writers allowed), no `allUsers`, only service accounts hold `run.invoker`, at least one Secret Manager reference with `secretAccessor` on that secret and no plain secret-looking env values, `maxScale` $\le 10$, anonymous call returns 401/403.
+- Tested: `discord-notification-bot` passes 7/7; a throwaway public service on the default account fails 7/7 (deleted after).
+- Pricing slide checked against the Cloud Run pricing page: 2M requests, 180,000 vCPU-s and 360,000 GiB-s free per month per billing account (request-based billing).
+- Before publishing the repo: project ID replaced with `YOUR_PROJECT_ID`, blur words moved to the `REDACT` env var, and `deck/raw/`, `tasks/` and `.claude/` ignored.
+
+| File | Change |
+|---|---|
+| [challenge/README.md](challenge/README.md) | New: brief, check, share, bonus, cleanup |
+| [challenge/check.sh](challenge/check.sh) | New: seven-rule checker |
+| [deck/project/slides/s1-title.html](deck/project/slides/s1-title.html), [s1-me.html](deck/project/slides/s1-me.html), [s6-wrap.html](deck/project/slides/s6-wrap.html) | Name, photo, role, links |
+| [deck/project/slides/s5-work.html](deck/project/slides/s5-work.html) | Two work examples |
+| [deck/project/slides/s6-open.html](deck/project/slides/s6-open.html), [s6-repo.html](deck/project/slides/s6-repo.html), [s6-issue.html](deck/project/slides/s6-issue.html), [s6-clock.html](deck/project/slides/s6-clock.html) | Build-your-own challenge |
+| [deck/project/slides/s2-cost.html](deck/project/slides/s2-cost.html), [s5-sa.html](deck/project/slides/s5-sa.html) | Fact-checked notes |
+| [deck/project/deck.css](deck/project/deck.css) | Solid photo frame |
+| [TUTORIAL.md](TUTORIAL.md), [scripts/setup_lab.sh](scripts/setup_lab.sh), [scripts/redact_shots.py](scripts/redact_shots.py), [.gitignore](.gitignore) | Private identifiers removed |
+
+</details>
